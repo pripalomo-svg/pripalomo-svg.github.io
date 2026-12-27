@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fobiário — Você conhece as fobias? | Alvorada Psicologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#003642;--mid:#005660;--green:#2E8074;--hot:#FB5A09;--orange:#FC7C3D;--peach:#FEB664;--bg:#0a0f0e;--bg2:#111918;--text:#f0ece4;--muted:#8a9996}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,54,66,0.4) 0%,transparent 60%);pointer-events:none}
+
+.container{width:100%;max-width:560px;position:relative;z-index:1}
+
+/* TELA INICIAL */
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;align-items:center}
+#screen-start{text-align:center}
+.logo{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:40px}
+.logo em{font-style:italic;color:var(--peach)}
+.game-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,12vw,96px);font-weight:300;color:var(--text);line-height:1;margin-bottom:8px}
+.game-title span{color:var(--hot);font-style:italic}
+.game-sub{font-size:15px;color:var(--muted);margin-bottom:48px;line-height:1.6;font-weight:300;max-width:400px}
+.btn-start{background:var(--hot);color:#fff;border:none;padding:16px 40px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s;letter-spacing:0.04em}
+.btn-start:hover{background:var(--orange);transform:translateY(-1px)}
+.diff-select{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+.diff-btn{padding:8px 20px;border-radius:3px;border:1px solid rgba(255,255,255,0.12);background:none;color:var(--muted);font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer;transition:all 0.15s}
+.diff-btn.active{border-color:var(--hot);color:var(--hot);background:rgba(251,90,9,0.08)}
+.diff-label{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+
+/* TELA DE JOGO */
+#screen-game{width:100%}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;padding:12px 16px;background:var(--bg2);border:1px solid rgba(255,255,255,0.07);border-radius:4px}
+.hud-score{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--peach)}
+.hud-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:-4px}
+.hud-timer{text-align:right}
+.timer-ring{width:56px;height:56px;position:relative;margin-left:auto}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke:rgba(255,255,255,0.07);stroke-width:3}
+.timer-ring .progress{stroke:var(--hot);stroke-dasharray:151;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;stroke-linecap:round}
+.timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--text)}
+.question-num{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;text-align:center}
+.card-question{background:var(--bg2);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:32px;margin-bottom:24px;text-align:center;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.q-emoji{font-size:40px;margin-bottom:16px}
+.q-def{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,4vw,24px);font-weight:300;color:var(--text);line-height:1.45;font-style:italic}
+.q-hint{font-size:12px;color:var(--muted);margin-top:12px}
+.q-hint span{color:var(--peach);font-family:'Outfit',monospace}
+.input-wrap{position:relative;margin-bottom:16px}
+#answer-input{width:100%;background:var(--bg2);border:1.5px solid rgba(255,255,255,0.12);border-radius:4px;padding:14px 18px;color:var(--text);font-family:'Outfit',sans-serif;font-size:18px;outline:none;text-align:center;letter-spacing:0.04em;transition:border 0.2s;text-transform:lowercase}
+#answer-input:focus{border-color:var(--green)}
+#answer-input.correct{border-color:var(--green);background:rgba(46,128,116,0.08)}
+#answer-input.wrong{border-color:var(--hot);background:rgba(251,90,9,0.08);animation:shake 0.3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.feedback{text-align:center;height:24px;font-size:13px;margin-bottom:8px}
+.feedback.ok{color:var(--green)}
+.feedback.no{color:var(--hot)}
+.btn-row{display:flex;gap:10px}
+.btn-submit{flex:1;background:var(--hot);color:#fff;border:none;padding:13px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-submit:hover{background:var(--orange)}
+.btn-skip{background:none;border:1px solid rgba(255,255,255,0.1);color:var(--muted);padding:13px 20px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer;transition:all 0.2s}
+.btn-skip:hover{border-color:rgba(255,255,255,0.2);color:var(--text)}
+
+/* TELA RESULTADO */
+#screen-result{text-align:center;width:100%}
+.result-big{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,15vw,120px);color:var(--peach);line-height:1;margin:16px 0}
+.result-label{font-size:14px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:32px}
+.result-grade{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--text);margin-bottom:8px;font-style:italic}
+.result-msg{font-size:14px;color:var(--muted);max-width:380px;line-height:1.65;margin:0 auto 40px;font-weight:300}
+.stats-row{display:flex;justify-content:center;gap:32px;margin-bottom:40px}
+.stat-box{background:var(--bg2);border:1px solid rgba(255,255,255,0.07);border-radius:4px;padding:16px 24px;text-align:center}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--text)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px}
+.btn-row-result{display:flex;flex-direction:column;gap:10px;align-items:center}
+.btn-share{background:var(--hot);color:#fff;border:none;padding:14px 32px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;width:100%;max-width:300px}
+.btn-share:hover{background:var(--orange)}
+.btn-replay{background:none;border:1px solid rgba(255,255,255,0.12);color:var(--muted);padding:12px 32px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer;transition:all 0.2s;width:100%;max-width:300px}
+.btn-replay:hover{color:var(--text);border-color:rgba(255,255,255,0.25)}
+.cta-psi{margin-top:32px;padding:20px;background:rgba(251,90,9,0.06);border:1px solid rgba(251,90,9,0.15);border-radius:6px;max-width:400px}
+.cta-psi p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.cta-psi a{color:var(--hot);text-decoration:none;font-size:13px;font-weight:500}
+.progress-bar{height:3px;background:rgba(255,255,255,0.05);border-radius:2px;margin-bottom:24px;overflow:hidden}
+.progress-fill{height:100%;background:var(--hot);border-radius:2px;transition:width 0.4s ease}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- INÍCIO -->
+  <div class="screen active" id="screen-start">
+    <div class="logo">Alvorada <em>Psicologia</em></div>
+    <div class="game-title">Fobi<span>ário</span></div>
+    <p class="game-sub">Você conhece os nomes técnicos das fobias?<br>Leia a definição e acerte o nome.</p>
+    <div class="diff-label">Escolha a dificuldade</div>
+    <div class="diff-select">
+      <button class="diff-btn active" onclick="setDiff(this,'facil')">😌 Fácil</button>
+      <button class="diff-btn" onclick="setDiff(this,'medio')">😬 Médio</button>
+      <button class="diff-btn" onclick="setDiff(this,'dificil')">😱 Difícil</button>
+    </div>
+    <button class="btn-start" onclick="startGame()">Começar — 10 perguntas</button>
+  </div>
+
+  <!-- JOGO -->
+  <div class="screen" id="screen-game">
+    <div class="hud">
+      <div>
+        <div class="hud-score" id="score-display">0</div>
+        <div class="hud-label">pontos</div>
+      </div>
+      <div>
+        <div class="question-num" id="q-num">1 / 10</div>
+        <div class="timer-ring">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="24"/>
+            <circle class="progress" id="timer-circle" cx="28" cy="28" r="24" stroke-dasharray="151" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-num" id="timer-num">30</div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="card-question">
+      <div class="q-emoji" id="q-emoji">🤔</div>
+      <div class="q-def" id="q-def">Carregando...</div>
+      <div class="q-hint" id="q-hint"></div>
+    </div>
+    <div class="input-wrap">
+      <input type="text" id="answer-input" placeholder="Digite o nome da fobia..." autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="btn-row">
+      <button class="btn-submit" onclick="checkAnswer()">Confirmar →</button>
+      <button class="btn-skip" onclick="skipQuestion()">Pular</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="screen" id="screen-result">
+    <div class="logo">Alvorada <em>Psicologia</em></div>
+    <div class="result-big" id="result-score">0</div>
+    <div class="result-label">pontos</div>
+    <div class="result-grade" id="result-grade">—</div>
+    <p class="result-msg" id="result-msg"></p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-n" id="stat-acertos">0</div><div class="stat-l">acertos</div></div>
+      <div class="stat-box"><div class="stat-n" id="stat-total">10</div><div class="stat-l">perguntas</div></div>
+      <div class="stat-box"><div class="stat-n" id="stat-pct">0%</div><div class="stat-l">aproveit.</div></div>
+    </div>
+    <div class="btn-row-result">
+      <button class="btn-share" onclick="shareResult()">📤 Compartilhar resultado</button>
+      <button class="btn-replay" onclick="restartGame()">↺ Jogar novamente</button>
+    </div>
+    <div class="cta-psi">
+      <p>Quer entender melhor como o medo funciona no seu cérebro? A Dra. Priscila Palomo é especialista em fobias e atende 100% online.</p>
+      <a href="https://wa.me/5511950690537?text=Joguei+o+Fobiário+e+quero+saber+mais+sobre+tratamento+de+fobias!" target="_blank">→ Conversar com a Dra. Priscila no WhatsApp</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const FOBIAS = {
+  facil:[
+    {emoji:'🕷️',def:'Medo intenso e irracional de aranhas, mesmo quando não representam perigo real.',nome:'aracnofobia',dica:'a _ _ _ _ _ _ _ _ _ a',letras:12},
+    {emoji:'✈️',def:'Medo de voar em aviões ou outros tipos de aeronaves.',nome:'aerofobia',dica:'a _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🐍',def:'Medo intenso de cobras e serpentes em geral.',nome:'ofidiofobia',dica:'o _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'💉',def:'Medo de agulhas, injeções e procedimentos médicos invasivos.',nome:'tripanofobia',dica:'t _ _ _ _ _ _ _ _ _ a',letras:12},
+    {emoji:'🌊',def:'Medo de grandes massas de água — oceanos, mares profundos, lagos.',nome:'talassofobia',dica:'t _ _ _ _ _ _ _ _ _ a',letras:12},
+    {emoji:'🔴',def:'Medo excessivo de sangue. Pode causar desmaio por resposta vasovagal.',nome:'hemofobia',dica:'h _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'⛰️',def:'Medo de alturas e lugares elevados. Confundido com vertigem, mas é psicológico.',nome:'acrofobia',dica:'a _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🌩️',def:'Medo de trovões, relâmpagos e tempestades elétricas.',nome:'astrafobia',dica:'a _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🔥',def:'Medo intenso de fogo — pode ser desencadeado até por velas acesas.',nome:'pirofobia',dica:'p _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🐶',def:'Medo de cães. Uma das fobias mais comuns em adultos e crianças.',nome:'cinofobia',dica:'c _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🏥',def:'Medo de médicos, hospitais e procedimentos médicos.',nome:'iatrofobia',dica:'i _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🌑',def:'Medo do escuro ou da ausência de luz.',nome:'nicofobia',dica:'n _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🦷',def:'Medo de dentistas e tratamentos odontológicos.',nome:'odontofobia',dica:'o _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'🤢',def:'Medo de vomitar. Pode levar à restrição alimentar severa.',nome:'emetofobia',dica:'e _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🪲',def:'Medo de insetos em geral — não de um inseto específico.',nome:'entomofobia',dica:'e _ _ _ _ _ _ _ _ _ a',letras:11},
+  ],
+  medio:[
+    {emoji:'📦',def:'Medo de espaços fechados e confinados, como elevadores ou porões.',nome:'claustrofobia',dica:'c _ _ _ _ _ _ _ _ _ _ _ a',letras:13},
+    {emoji:'👥',def:'Medo de situações sociais e de ser julgado negativamente pelos outros.',nome:'fobia social',dica:'f _ _ _ _   s _ _ _ _ _',letras:11},
+    {emoji:'🕳️',def:'Medo de buracos agrupados em padrões irregulares, como esponjas ou colmeias.',nome:'tripofobia',dica:'t _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🤡',def:'Medo de palhaços. Mais comum em crianças, mas pode persistir na adultez.',nome:'coulrofobia',dica:'c _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🌀',def:'Medo de redemoinhos e objetos em rotação.',nome:'dinofobia',dica:'d _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'💀',def:'Medo intenso de morte ou de morrer. Diferente do medo normal — é paralisante.',nome:'tanatofobia',dica:'t _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'🏙️',def:'Medo de espaços abertos, multidões ou de sair de casa.',nome:'agorafobia',dica:'a _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🎭',def:'Medo de máscaras — especialmente as que ocultam expressões faciais.',nome:'mascorofobia',dica:'m _ _ _ _ _ _ _ _ _ _ a',letras:12},
+    {emoji:'🌙',def:'Medo da lua cheia ou da luz lunar.',nome:'selenofobia',dica:'s _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'🦋',def:'Medo de borboletas e mariposas. O bater das asas é frequentemente o gatilho.',nome:'lepidopterofobia',dica:'l _ _ _ _ _ _ _ _ _ _ _ _ _ _ a',letras:16},
+    {emoji:'🚶',def:'Medo de andar — de cair, de se mover, de perder o controle do próprio corpo.',nome:'basiofobia',dica:'b _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🪞',def:'Medo de espelhos — de ver o próprio reflexo ou que algo saia de dentro deles.',nome:'catoptrofobia',dica:'c _ _ _ _ _ _ _ _ _ _ _ a',letras:13},
+    {emoji:'🍽️',def:'Medo de comer em público ou de engasgar durante as refeições.',nome:'fagofobia',dica:'f _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'💊',def:'Medo de tomar medicamentos. Inclui o medo de seus efeitos colaterais.',nome:'farmacofobia',dica:'f _ _ _ _ _ _ _ _ _ _ a',letras:12},
+    {emoji:'🛁',def:'Medo de tomar banho ou de se lavar. Frequentemente associado a trauma.',nome:'ablutofobia',dica:'a _ _ _ _ _ _ _ _ _ a',letras:11},
+  ],
+  dificil:[
+    {emoji:'🌸',def:'Medo de flores — especialmente de pétalas, pólen e seu cheiro.',nome:'antofobia',dica:'a _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🎈',def:'Medo de balões — principalmente do barulho quando estouram.',nome:'globofobia',dica:'g _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🪑',def:'Medo de sentar. A pessoa evita cadeiras e qualquer tipo de assento.',nome:'catisofobia',dica:'c _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'☀️',def:'Medo da luz solar. A pessoa fica em casa ou sai apenas à noite.',nome:'heliofobia',dica:'h _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🍯',def:'Medo de mel — do aspecto viscoso, do odor ou do próprio nome.',nome:'melifobia',dica:'m _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'🪶',def:'Medo de penas — especialmente de pássaros com penas.',nome:'pteronofobia',dica:'p _ _ _ _ _ _ _ _ _ _ a',letras:12},
+    {emoji:'🌿',def:'Medo de plantas, especialmente de suas folhas e do contato com vegetação.',nome:'botanofobia',dica:'b _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'🔔',def:'Medo de sinos — do som produzido por qualquer tipo de sino.',nome:'campainofobia',dica:'c _ _ _ _ _ _ _ _ _ _ _ a',letras:13},
+    {emoji:'🧊',def:'Medo de gelo ou de coisas muito frias. Pode incluir medo de gelar.',nome:'criofobia',dica:'c _ _ _ _ _ _ _ a',letras:9},
+    {emoji:'💈',def:'Medo de cortar o cabelo ou de ir ao barbeiro / cabeleireiro.',nome:'tricofobia',dica:'t _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'📚',def:'Medo de livros — do papel, das letras ou do ato de ler.',nome:'bibliofobia',dica:'b _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'🌈',def:'Medo de cores — geralmente de certas cores específicas que disparam ansiedade.',nome:'cromofobia',dica:'c _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🔢',def:'Medo de números. Pode incluir o ato de contar ou de ver números escritos.',nome:'aritmofobia',dica:'a _ _ _ _ _ _ _ _ _ a',letras:11},
+    {emoji:'🧵',def:'Medo de buracos, especialmente buraquinhos irregulares agrupados.',nome:'tripofobia',dica:'t _ _ _ _ _ _ _ _ a',letras:10},
+    {emoji:'🤝',def:'Medo de ser tocado ou de tocar outras pessoas.',nome:'afefobia',dica:'a _ _ _ _ _ _ a',letras:8},
+  ]
+};
+
+let diff='facil', questions=[], current=0, score=0, acertos=0, timer=null, timeLeft=30, totalTime=30;
+
+function setDiff(btn, d){
+  diff=d;
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  totalTime = d==='facil'?40:d==='medio'?30:20;
+}
+
+function startGame(){
+  const pool = FOBIAS[diff];
+  questions = pool.sort(()=>Math.random()-0.5).slice(0,10);
+  current=0; score=0; acertos=0;
+  showScreen('screen-game');
+  loadQuestion();
+}
+
+function loadQuestion(){
+  if(current>=questions.length){endGame();return;}
+  const q=questions[current];
+  document.getElementById('q-num').textContent=`${current+1} / ${questions.length}`;
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-def').textContent=q.def;
+  document.getElementById('q-hint').innerHTML=`Dica: <span>${q.dica}</span> · ${q.letras} letras`;
+  document.getElementById('progress-fill').style.width=`${(current/questions.length)*100}%`;
+  const inp=document.getElementById('answer-input');
+  inp.value=''; inp.className=''; inp.focus();
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer);
+  timeLeft=totalTime;
+  updateTimerUI();
+  timer=setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){clearInterval(timer);timeExpired();}
+  },1000);
+}
+
+function updateTimerUI(){
+  const pct=timeLeft/totalTime;
+  const offset=151*(1-pct);
+  document.getElementById('timer-circle').style.strokeDashoffset=offset;
+  document.getElementById('timer-num').textContent=timeLeft;
+  const col=timeLeft<=10?'#FB5A09':timeLeft<=20?'#FEB664':'#2E8074';
+  document.getElementById('timer-circle').style.stroke=col;
+}
+
+function timeExpired(){
+  const inp=document.getElementById('answer-input');
+  inp.className='wrong';
+  const fb=document.getElementById('feedback');
+  fb.textContent=`Tempo! Era: ${questions[current].nome}`;
+  fb.className='feedback no';
+  setTimeout(()=>{current++;loadQuestion();},1800);
+}
+
+function checkAnswer(){
+  clearInterval(timer);
+  const inp=document.getElementById('answer-input');
+  const val=inp.value.trim().toLowerCase().replace(/[^a-záéíóúãõâêîôûç\s]/g,'');
+  const correct=questions[current].nome.toLowerCase();
+  const fb=document.getElementById('feedback');
+  if(val===correct||normalize(val)===normalize(correct)){
+    inp.className='correct';
+    const pts=Math.max(10,Math.round(timeLeft/totalTime*100));
+    score+=pts; acertos++;
+    document.getElementById('score-display').textContent=score;
+    fb.textContent=`✓ Correto! +${pts} pontos`;
+    fb.className='feedback ok';
+    setTimeout(()=>{current++;loadQuestion();},1200);
+  } else {
+    inp.className='wrong';
+    fb.textContent=`✗ Era: ${questions[current].nome}`;
+    fb.className='feedback no';
+    setTimeout(()=>{current++;loadQuestion();},1800);
+  }
+}
+
+function normalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'')}
+
+function skipQuestion(){
+  clearInterval(timer);
+  const fb=document.getElementById('feedback');
+  fb.textContent=`→ Era: ${questions[current].nome}`;
+  fb.className='feedback no';
+  setTimeout(()=>{current++;loadQuestion();},1200);
+}
+
+function endGame(){
+  clearInterval(timer);
+  document.getElementById('progress-fill').style.width='100%';
+  const pct=Math.round((acertos/questions.length)*100);
+  document.getElementById('result-score').textContent=score;
+  document.getElementById('stat-acertos').textContent=acertos;
+  document.getElementById('stat-total').textContent=questions.length;
+  document.getElementById('stat-pct').textContent=pct+'%';
+  const grades=[
+    [90,'Especialista em Fobias!','Você tem conhecimento de nível clínico. A Dra. Priscila ficaria impressionada.'],
+    [70,'Psicólogo de Poltroninha','Muito acima da média. Mas ainda há fobias que você não conhece.'],
+    [50,'Estudante Dedicado','Bom resultado! O universo das fobias é enorme — continue explorando.'],
+    [30,'Curioso em Formação','Você está aprendendo. Cada fobia tem uma história fascinante por trás.'],
+    [0,'Iniciante Corajoso','Não se preocupe! A maioria das pessoas não conhece esses nomes. Agora você sabe mais.'],
+  ];
+  const [,grade,msg]=grades.find(([t])=>pct>=t);
+  document.getElementById('result-grade').textContent=grade;
+  document.getElementById('result-msg').textContent=msg;
+  showScreen('screen-result');
+}
+
+function shareResult(){
+  const txt=`Joguei o Fobiário da Dra. Priscila Palomo e fiz ${score} pontos! 🧠\n\nVocê consegue mais? Testa em: priscilapalomo.com\n#Fobiário #AlvoradaPsicologia #OmedoVaiPassar`;
+  if(navigator.share){navigator.share({text:txt})}
+  else{navigator.clipboard.writeText(txt).then(()=>alert('Resultado copiado! Cole onde quiser.')).catch(()=>alert(txt))}
+}
+
+function restartGame(){showScreen('screen-start')}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+document.getElementById('answer-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter')checkAnswer();
+});
+</script>
+</body>
+</html>
