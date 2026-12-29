@@ -7,33 +7,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#2f6b54">
+<meta name="theme-color" content="#23262b">
 <style>
 /* ══════════════════════════════════════════════════════════════
    PALOMO PSICOLOGIA — redesign 2026-12-29
    Moderno, orgânico, esperançoso: amanhecer depois do medo.
-   Verde-sálvia profundo + areia quente + terracota suave,
-   formas curvas, respiro generoso, movimento discreto.
+   Grafite profundo + dourado luminoso + off-white quente
+   (autoridade moderna, sem frieza), formas curvas,
+   respiro generoso, movimento discreto.
    ══════════════════════════════════════════════════════════════ */
 :root{
-  /* paleta nova (nomes antigos mantidos p/ estilos inline) */
-  --warm-white:#fdfaf3;          /* off-white quente */
-  --cream:#f7efe0;               /* areia clara */
-  --parchment:#efe2cb;           /* areia */
-  --terracotta:#b0522b;          /* terracota (texto/botão, AA) */
-  --terra-light:#c96f4a;
-  --terra-pale:#f6dfd0;
-  --teal:#2f6b54;                /* verde-sálvia profundo */
-  --teal-light:#a8cbb4;          /* sálvia clara (sobre escuro) */
-  --teal-pale:#dfeadb;           /* verde névoa */
-  --gold:#c9a24b;
+  /* PALETA grafite + dourado (autoridade moderna) — escolhida pela
+     Priscila em 2026-12-29. Para trocar as cores, edite só estas
+     variáveis. (nomes antigos mantidos p/ estilos inline: --teal*
+     = grafites, --terra* = dourados/bronze, --sage = brilho quente) */
+  --warm-white:#faf8f4;          /* off-white quente (fundo) */
+  --cream:#f3efe6;               /* cinza-areia claro */
+  --parchment:#e9e1d2;           /* cinza-areia */
+  --terracotta:#8a6414;          /* bronze-dourado (texto/botão, AA) */
+  --terra-light:#b8912f;         /* dourado acento (decorativo) */
+  --terra-pale:#f1e5c8;          /* dourado pálido (texto s/ escuro) */
+  --teal:#2e3238;                /* grafite principal */
+  --teal-light:#dcc48f;          /* dourado claro (sobre escuro) */
+  --teal-pale:#ece7db;           /* névoa quente (chips/hover) */
+  --gold:#c9a24b;                /* dourado luminoso */
   --gold-pale:#f4e8c9;
-  --charcoal:#33413a;
-  --ink:#20332a;                 /* verde-tinta */
-  --muted:#55645a;
-  --border:#e4d8c2;
-  --shadow-soft:0 18px 45px -18px rgba(47,84,66,.28);
-  --shadow-card:0 10px 34px -14px rgba(47,84,66,.22);
+  --charcoal:#2e3238;            /* texto grafite */
+  --ink:#23262b;                 /* grafite-tinta */
+  --muted:#5c6066;               /* cinza texto secundário (AA) */
+  --border:#ddd5c4;
+  --teal-mid:#3a3f46;
+  --teal-dark:#23262b;           /* grafite profundo */
+  --teal-darker:#1c1f23;
+  --teal-deep:#17191d;
+  --teal-soft:#454b53;
+  --terra-mid:#8f6a17;           /* bronze p/ gradiente botão (AA) */
+  --gold-light:#e7c87e;
+  --gold-soft:#eccd8a;
+  --cream-soft:#f7f3ea;
+  --parchment-soft:#efe8d9;
+  --sage:#cbbfa3;                /* brilho areia-dourado */
+  --gold-bright:#e9be6a;
+  --shadow-green:#23262b;        /* sombra grafite */
+  --shadow-soft:0 18px 45px -18px color-mix(in srgb,var(--shadow-green) 28%,transparent);
+  --shadow-card:0 10px 34px -14px color-mix(in srgb,var(--shadow-green) 22%,transparent);
   --radius-lg:34px;
   --radius-md:24px;
   --ease:cubic-bezier(.22,.8,.3,1);
@@ -43,10 +60,10 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{
   font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:
-    radial-gradient(900px 520px at 88% -6%, rgba(201,162,75,.20), transparent 62%),
-    radial-gradient(820px 560px at -12% 22%, rgba(127,169,140,.20), transparent 62%),
-    radial-gradient(760px 520px at 108% 58%, rgba(201,111,74,.13), transparent 62%),
-    linear-gradient(180deg,#fdfaf3 0%,#faf3e6 46%,#f7efe0 100%);
+    radial-gradient(900px 520px at 88% -6%, color-mix(in srgb,var(--gold) 20%,transparent), transparent 62%),
+    radial-gradient(820px 560px at -12% 22%, color-mix(in srgb,var(--sage) 20%,transparent), transparent 62%),
+    radial-gradient(760px 520px at 108% 58%, color-mix(in srgb,var(--terra-light) 13%,transparent), transparent 62%),
+    linear-gradient(180deg,var(--warm-white) 0%,var(--cream-soft) 46%,var(--cream) 100%);
   color:var(--charcoal);
   line-height:1.65;
   overflow-x:hidden;
@@ -65,12 +82,12 @@ a:focus-visible,video:focus-visible{
   width:min(1180px,calc(100% - 28px));z-index:100;
   padding:12px 14px 12px 26px;
   display:flex;align-items:center;justify-content:space-between;gap:18px;
-  background:rgba(253,250,243,.86);
+  background:color-mix(in srgb,var(--warm-white) 86%,transparent);
   backdrop-filter:blur(18px) saturate(1.25);
   -webkit-backdrop-filter:blur(18px) saturate(1.25);
-  border:1px solid rgba(228,216,194,.9);
+  border:1px solid color-mix(in srgb,var(--border) 90%,transparent);
   border-radius:999px;
-  box-shadow:0 16px 40px -20px rgba(47,84,66,.35);
+  box-shadow:0 16px 40px -20px color-mix(in srgb,var(--shadow-green) 35%,transparent);
 }
 .nav-brand{
   font-family:'Fraunces',Georgia,serif;
@@ -86,11 +103,11 @@ a:focus-visible,video:focus-visible{
 }
 .nav-links a:hover{color:var(--ink);background:var(--teal-pale)}
 .nav-links a.nav-cta{
-  background:linear-gradient(135deg,var(--teal) 0%,#26573f 100%);
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);
   color:#fff;padding:11px 22px;margin-left:8px;
-  box-shadow:0 10px 24px -10px rgba(38,87,63,.65);
+  box-shadow:0 10px 24px -10px color-mix(in srgb,var(--teal-dark) 65%,transparent);
 }
-.nav-links a.nav-cta:hover{background:linear-gradient(135deg,#35775c,#2f6b54);color:#fff;transform:translateY(-1px)}
+.nav-links a.nav-cta:hover{background:linear-gradient(135deg,var(--teal-mid),var(--teal));color:#fff;transform:translateY(-1px)}
 
 /* ───── VÍDEOS (trajetória no início / doutorado) ───── */
 .video-section{
@@ -102,7 +119,7 @@ a:focus-visible,video:focus-visible{
   content:'';position:absolute;inset:auto;
   left:50%;top:120px;transform:translateX(-50%);
   width:min(880px,92vw);height:420px;
-  background:radial-gradient(ellipse at 50% 40%,rgba(168,203,180,.55),rgba(246,223,208,.35) 55%,transparent 72%);
+  background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--teal-light) 55%,transparent),color-mix(in srgb,var(--terra-pale) 35%,transparent) 55%,transparent 72%);
   border-radius:58% 42% 55% 45%/62% 55% 45% 38%;
   filter:blur(6px);z-index:0;pointer-events:none;
 }
@@ -133,7 +150,7 @@ a:focus-visible,video:focus-visible{
 .hero::before{
   content:'';position:absolute;right:-140px;top:-60px;
   width:560px;height:560px;z-index:0;pointer-events:none;
-  background:radial-gradient(circle at 38% 34%,rgba(201,162,75,.34),rgba(246,223,208,.22) 48%,transparent 70%);
+  background:radial-gradient(circle at 38% 34%,color-mix(in srgb,var(--gold) 34%,transparent),color-mix(in srgb,var(--terra-pale) 22%,transparent) 48%,transparent 70%);
   border-radius:62% 38% 46% 54%/55% 60% 40% 45%;
 }
 .hero-left,.hero-right{position:relative;z-index:1}
@@ -154,14 +171,14 @@ a:focus-visible,video:focus-visible{
 .hero-lead strong{color:var(--ink);font-weight:700}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 .btn-primary{
-  background:linear-gradient(135deg,#bc5c33 0%,var(--terracotta) 100%);
+  background:linear-gradient(135deg,var(--terra-mid) 0%,var(--terracotta) 100%);
   color:#fff;padding:16px 32px;border-radius:999px;
   font-size:15px;font-weight:700;text-decoration:none;
   display:inline-flex;align-items:center;gap:8px;
-  box-shadow:0 16px 32px -14px rgba(176,82,43,.7);
+  box-shadow:0 16px 32px -14px color-mix(in srgb,var(--terracotta) 70%,transparent);
   transition:transform .25s var(--ease),box-shadow .25s var(--ease);
 }
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 38px -14px rgba(176,82,43,.75)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 38px -14px color-mix(in srgb,var(--terracotta) 75%,transparent)}
 .btn-ghost{
   border:1.5px solid var(--border);color:var(--ink);
   background:rgba(255,255,255,.55);
@@ -176,8 +193,8 @@ a:focus-visible,video:focus-visible{
   width:100%;aspect-ratio:430/520;
   /* amanhecer: verde profundo subindo para o dourado da esperança */
   background:
-    radial-gradient(120% 70% at 50% 108%,rgba(233,190,106,.95) 0%,rgba(201,111,74,.55) 34%,transparent 62%),
-    linear-gradient(168deg,#3d7d61 0%,var(--teal) 42%,#1e3a2f 100%);
+    radial-gradient(120% 70% at 50% 108%,color-mix(in srgb,var(--gold-bright) 95%,transparent) 0%,color-mix(in srgb,var(--terra-light) 55%,transparent) 34%,transparent 62%),
+    linear-gradient(168deg,var(--teal-soft) 0%,var(--teal) 42%,var(--teal-darker) 100%);
   border-radius:58% 42% 52% 48%/46% 52% 48% 54%;
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;position:relative;
@@ -200,8 +217,8 @@ a:focus-visible,video:focus-visible{
   letter-spacing:.14em;text-transform:uppercase;
 }
 .float-card{
-  position:absolute;background:rgba(253,250,243,.96);
-  border:1px solid rgba(228,216,194,.8);
+  position:absolute;background:color-mix(in srgb,var(--warm-white) 96%,transparent);
+  border:1px solid color-mix(in srgb,var(--border) 80%,transparent);
   border-radius:22px;padding:16px 20px;
   box-shadow:var(--shadow-card);
 }
@@ -217,7 +234,7 @@ a:focus-visible,video:focus-visible{
   max-width:1180px;margin:0 auto;
   padding:26px clamp(24px,4vw,48px);
   background:rgba(255,255,255,.5);
-  border:1px solid rgba(228,216,194,.85);
+  border:1px solid color-mix(in srgb,var(--border) 85%,transparent);
   border-radius:999px;
   display:flex;align-items:center;overflow:hidden;
 }
@@ -277,9 +294,9 @@ a:focus-visible,video:focus-visible{
 .cred-stack{display:flex;flex-direction:column;gap:16px}
 .cred{
   background:rgba(255,255,255,.72);
-  border:1px solid rgba(228,216,194,.9);
+  border:1px solid color-mix(in srgb,var(--border) 90%,transparent);
   border-radius:var(--radius-md);padding:24px 26px;
-  box-shadow:0 8px 26px -16px rgba(47,84,66,.25);
+  box-shadow:0 8px 26px -16px color-mix(in srgb,var(--shadow-green) 25%,transparent);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
 .cred:hover{transform:translateY(-3px) rotate(-.3deg);box-shadow:var(--shadow-card)}
@@ -301,9 +318,9 @@ a:focus-visible,video:focus-visible{
   padding:120px clamp(24px,6vw,72px);
   border-radius:64px;
   background:
-    radial-gradient(760px 420px at 92% -8%,rgba(201,162,75,.30),transparent 62%),
-    radial-gradient(680px 480px at -8% 104%,rgba(127,169,140,.34),transparent 62%),
-    linear-gradient(160deg,#26573f 0%,#1e3a2f 58%,#183026 100%);
+    radial-gradient(760px 420px at 92% -8%,color-mix(in srgb,var(--gold) 30%,transparent),transparent 62%),
+    radial-gradient(680px 480px at -8% 104%,color-mix(in srgb,var(--sage) 34%,transparent),transparent 62%),
+    linear-gradient(160deg,var(--teal-dark) 0%,var(--teal-darker) 58%,var(--teal-deep) 100%);
   box-shadow:var(--shadow-soft);
 }
 .formacao::before{
@@ -330,7 +347,7 @@ a:focus-visible,video:focus-visible{
   border-bottom:1px solid rgba(255,255,255,.12);
 }
 .tl-col:first-child .tl-col-label{color:var(--teal-light)}
-.tl-col:last-child .tl-col-label{color:#e7c87e}
+.tl-col:last-child .tl-col-label{color:var(--gold-light)}
 .tl-item{padding:0 0 30px 22px;margin-bottom:30px;position:relative;border-bottom:1px solid rgba(255,255,255,.08)}
 .tl-item::before{
   content:'';position:absolute;left:0;top:8px;
@@ -347,8 +364,8 @@ a:focus-visible,video:focus-visible{
   font-size:10.5px;font-weight:700;letter-spacing:.06em;
   padding:5px 14px;border-radius:999px;
 }
-.badge-gold{background:rgba(201,162,75,.18);color:#eccd8a;border:1px solid rgba(201,162,75,.45)}
-.badge-teal{background:rgba(168,203,180,.16);color:var(--teal-light);border:1px solid rgba(168,203,180,.45)}
+.badge-gold{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.badge-teal{background:color-mix(in srgb,var(--teal-light) 16%,transparent);color:var(--teal-light);border:1px solid color-mix(in srgb,var(--teal-light) 45%,transparent)}
 
 /* ───── PUBLICAÇÕES ───── */
 .publicacoes{padding:130px clamp(24px,6vw,72px)}
@@ -357,9 +374,9 @@ a:focus-visible,video:focus-visible{
 .pub-stat{
   padding:36px 22px;text-align:center;
   background:rgba(255,255,255,.72);
-  border:1px solid rgba(228,216,194,.9);
+  border:1px solid color-mix(in srgb,var(--border) 90%,transparent);
   border-radius:var(--radius-lg);
-  box-shadow:0 8px 26px -16px rgba(47,84,66,.25);
+  box-shadow:0 8px 26px -16px color-mix(in srgb,var(--shadow-green) 25%,transparent);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
 .pub-stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-card)}
@@ -368,7 +385,7 @@ a:focus-visible,video:focus-visible{
 .pub-papers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pub-paper{
   background:rgba(255,255,255,.66);
-  border:1px solid rgba(228,216,194,.9);
+  border:1px solid color-mix(in srgb,var(--border) 90%,transparent);
   border-radius:var(--radius-md);padding:26px;
   transition:all .3s var(--ease);
 }
@@ -383,17 +400,17 @@ a:focus-visible,video:focus-visible{
 .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
 .exp-card{
   border-radius:30px;overflow:hidden;
-  border:1px solid rgba(228,216,194,.95);
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);
   background:rgba(255,255,255,.75);
-  box-shadow:0 8px 26px -16px rgba(47,84,66,.25);
+  box-shadow:0 8px 26px -16px color-mix(in srgb,var(--shadow-green) 25%,transparent);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
 .exp-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-card)}
 .exp-card-top{padding:30px 30px 22px;border-bottom:1px dashed var(--border)}
 .exp-card.feat .exp-card-top{
   background:
-    radial-gradient(120% 130% at 88% -20%,rgba(233,190,106,.8),transparent 55%),
-    linear-gradient(140deg,#35775c,var(--teal) 60%,#26573f);
+    radial-gradient(120% 130% at 88% -20%,color-mix(in srgb,var(--gold-bright) 80%,transparent),transparent 55%),
+    linear-gradient(140deg,var(--teal-mid),var(--teal) 60%,var(--teal-dark));
   border-bottom:none;
 }
 .exp-card.feat .exp-org{color:rgba(255,255,255,.85)}
@@ -416,20 +433,20 @@ a:focus-visible,video:focus-visible{
   padding:110px clamp(24px,6vw,72px);
   border-radius:64px;
   background:
-    radial-gradient(640px 380px at 96% 0%,rgba(201,162,75,.28),transparent 62%),
-    linear-gradient(155deg,var(--parchment),#f3e7d2);
+    radial-gradient(640px 380px at 96% 0%,color-mix(in srgb,var(--gold) 28%,transparent),transparent 62%),
+    linear-gradient(155deg,var(--parchment),var(--parchment-soft));
 }
 .premios::before{
   content:'✦';position:absolute;right:70px;top:44%;
   transform:translateY(-50%);
-  font-size:260px;color:rgba(201,162,75,.13);
+  font-size:260px;color:color-mix(in srgb,var(--gold) 13%,transparent);
   pointer-events:none;line-height:1;
 }
 .prem-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
 .prem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
 .prem-card{
-  background:rgba(253,250,243,.9);
-  border:1px solid rgba(228,216,194,.95);
+  background:color-mix(in srgb,var(--warm-white) 90%,transparent);
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);
   border-radius:30px;padding:32px 26px;text-align:center;
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
@@ -444,7 +461,7 @@ a:focus-visible,video:focus-visible{
 .col-chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:52px}
 .col-chip{
   background:rgba(255,255,255,.7);
-  border:1px solid rgba(228,216,194,.95);
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);
   border-radius:22px;padding:16px 22px;cursor:default;
   transition:all .3s var(--ease);
 }
@@ -463,7 +480,7 @@ a:focus-visible,video:focus-visible{
 .ctag{
   font-size:12.5px;font-weight:600;color:var(--charcoal);
   background:rgba(255,255,255,.7);
-  border:1px solid rgba(228,216,194,.95);
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);
   padding:9px 17px;border-radius:999px;
   transition:all .25s var(--ease);
 }
@@ -476,8 +493,8 @@ a:focus-visible,video:focus-visible{
   padding:140px clamp(24px,6vw,72px);
   border-radius:64px;
   background:
-    radial-gradient(90% 85% at 50% 118%,rgba(233,190,106,.95) 0%,rgba(201,111,74,.5) 38%,transparent 66%),
-    linear-gradient(165deg,#35775c 0%,var(--teal) 46%,#1e3a2f 100%);
+    radial-gradient(90% 85% at 50% 118%,color-mix(in srgb,var(--gold-bright) 95%,transparent) 0%,color-mix(in srgb,var(--terra-light) 50%,transparent) 38%,transparent 66%),
+    linear-gradient(165deg,var(--teal-mid) 0%,var(--teal) 46%,var(--teal-darker) 100%);
   box-shadow:var(--shadow-soft);
 }
 .cta-final::before{
@@ -495,17 +512,17 @@ a:focus-visible,video:focus-visible{
   font-size:clamp(44px,5.4vw,68px);font-weight:600;
   color:#fff;margin-bottom:22px;line-height:1.08;letter-spacing:-.015em;
 }
-.cta-h2 em{font-style:italic;font-weight:500;color:#f6dfd0}
+.cta-h2 em{font-style:italic;font-weight:500;color:var(--terra-pale)}
 .cta-sub{font-size:17.5px;color:rgba(255,255,255,.9);margin-bottom:46px;line-height:1.7}
 .btn-white{
   display:inline-flex;align-items:center;gap:10px;
-  background:#fff;color:#26573f;
+  background:#fff;color:var(--teal-dark);
   padding:18px 38px;border-radius:999px;
   font-size:15.5px;font-weight:800;text-decoration:none;
-  box-shadow:0 18px 36px -14px rgba(24,48,38,.55);
+  box-shadow:0 18px 36px -14px color-mix(in srgb,var(--teal-deep) 55%,transparent);
   transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease);
 }
-.btn-white:hover{background:var(--gold-pale);transform:translateY(-2px);box-shadow:0 24px 42px -14px rgba(24,48,38,.6)}
+.btn-white:hover{background:var(--gold-pale);transform:translateY(-2px);box-shadow:0 24px 42px -14px color-mix(in srgb,var(--teal-deep) 60%,transparent)}
 .cta-note{margin-top:22px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);letter-spacing:.07em}
 
 /* ───── CONVERSA GRATUITA + EXPLORE ───── */
@@ -517,19 +534,19 @@ a:focus-visible,video:focus-visible{
 .conversa-section p + p{margin-top:10px}
 .btn-agenda{
   display:inline-block;margin-top:34px;
-  background:linear-gradient(135deg,#bc5c33 0%,var(--terracotta) 100%);
+  background:linear-gradient(135deg,var(--terra-mid) 0%,var(--terracotta) 100%);
   color:#fff;padding:17px 36px;border-radius:999px;
   font-size:15.5px;font-weight:800;text-decoration:none;
-  box-shadow:0 16px 32px -14px rgba(176,82,43,.7);
+  box-shadow:0 16px 32px -14px color-mix(in srgb,var(--terracotta) 70%,transparent);
   transition:transform .25s var(--ease),box-shadow .25s var(--ease);
 }
-.btn-agenda:hover{transform:translateY(-2px);box-shadow:0 22px 38px -14px rgba(176,82,43,.75)}
+.btn-agenda:hover{transform:translateY(-2px);box-shadow:0 22px 38px -14px color-mix(in srgb,var(--terracotta) 75%,transparent)}
 .explore-section{text-align:center;padding:90px 24px 130px}
 .explore-grid{max-width:920px;margin:36px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .explore-chip{
   display:inline-block;padding:13px 24px;border-radius:999px;
   background:rgba(255,255,255,.72);
-  border:1.5px solid rgba(47,107,84,.35);
+  border:1.5px solid color-mix(in srgb,var(--teal) 35%,transparent);
   color:var(--ink);text-decoration:none;
   font-size:14.5px;font-weight:700;
   transition:all .25s var(--ease);
@@ -539,7 +556,7 @@ a:focus-visible,video:focus-visible{
 /* ───── FOOTER ───── */
 footer{
   padding:76px clamp(24px,6vw,72px) 44px;
-  background:linear-gradient(180deg,#1e3a2f,#183026);
+  background:linear-gradient(180deg,var(--teal-darker),var(--teal-deep));
   border-radius:64px 64px 0 0;
   display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;
 }
@@ -610,6 +627,78 @@ footer{
   .hero-actions .btn-primary,.hero-actions .btn-ghost{width:100%;justify-content:center;text-align:center}
   .narr-pullquote{padding:28px 26px}
 }
+
+/* ───── FOTO DA PRISCILA + UM POUCO DE MIM (2026-12-29) ───── */
+.video-section-top{padding-top:132px}
+.trajetoria-head{display:flex;align-items:center;justify-content:center;gap:26px;text-align:left;max-width:860px;margin:0 auto}
+.trajetoria-face{
+  width:118px;height:118px;flex-shrink:0;object-fit:cover;object-position:center 16%;
+  border-radius:58% 42% 52% 48%/46% 52% 48% 54%;
+  border:5px solid rgba(255,255,255,.85);
+  box-shadow:var(--shadow-card);
+}
+.trajetoria-head .video-lead{margin:12px 0 0}
+.video-section-top .video-player{margin-top:34px}
+.hero-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 14%}
+.hero-photo-name{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:64px 30px 26px;text-align:center;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--teal-deep) 78%,transparent));
+}
+.hero-photo-name .pct-name{
+  font-family:'Fraunces',Georgia,serif;font-size:27px;font-weight:500;font-style:italic;
+  color:#fff;margin-bottom:6px;line-height:1.3;
+}
+.hero-photo-name .pct-sub{
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.86);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.sobre-mim{padding:20px clamp(24px,6vw,72px) 120px;max-width:1280px;margin:0 auto}
+.sobre-mim-head{max-width:760px;margin:0 auto 48px;text-align:center}
+.sobre-mim-head .section-eyebrow{justify-content:center}
+.sobre-mim-head .section-eyebrow::after{
+  content:'';width:34px;height:3px;border-radius:99px;flex-shrink:0;
+  background:linear-gradient(90deg,var(--gold),var(--terra-light));
+}
+.sobre-mim-head .section-lead{margin-left:auto;margin-right:auto}
+.sobre-mim-grid{display:grid;grid-template-columns:330px 1fr 1fr;gap:22px;align-items:stretch}
+.sobre-foto{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-soft);grid-row:span 4;min-height:420px}
+.sobre-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 14%}
+.sobre-foto figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:70px 26px 22px;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--teal-deep) 80%,transparent));
+  color:#fff;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:20px;line-height:1.35;
+}
+.sobre-foto figcaption span{display:block;font-family:'Manrope',sans-serif;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-top:6px}
+.sobre-video{margin:0}
+.sobre-video-destaque{grid-column:span 2}
+.sobre-video video{
+  width:100%;aspect-ratio:16/9;display:block;object-fit:cover;
+  border-radius:var(--radius-md);border:5px solid rgba(255,255,255,.75);
+  box-shadow:var(--shadow-card);background:var(--ink);
+}
+.sobre-video figcaption{
+  margin-top:10px;font-size:13.5px;font-weight:700;color:var(--muted);
+  display:flex;align-items:center;gap:9px;
+}
+.sobre-video figcaption::before{
+  content:'';width:22px;height:3px;border-radius:99px;flex-shrink:0;
+  background:linear-gradient(90deg,var(--terra-light),var(--gold));
+}
+@media(max-width:960px){
+  .video-section-top{padding-top:118px}
+  .trajetoria-head{flex-direction:column;text-align:center;gap:18px}
+  .trajetoria-head .video-lead{margin-left:auto;margin-right:auto}
+  .sobre-mim{padding:10px 24px 96px}
+  .sobre-mim-grid{grid-template-columns:1fr 1fr}
+  .sobre-foto{grid-column:span 2;grid-row:auto;min-height:0;aspect-ratio:4/3}
+  .sobre-video-destaque{grid-column:span 2}
+}
+@media(max-width:560px){
+  .sobre-mim-grid{grid-template-columns:1fr}
+  .sobre-foto,.sobre-video-destaque{grid-column:span 1}
+  .sobre-foto{aspect-ratio:3/4}
+}
 </style>
 </head>
 <body>
@@ -627,7 +716,16 @@ footer{
     <a class="nav-cta" href="https://wa.me/5511950690537" target="_blank">Agendar conversa</a>
   </div>
 </nav>
-<section class="video-section"><h2 class="serif">Minha trajetória</h2><p class="video-lead">Da criança cientista ao doutorado Cum Laude em Valência: dois minutos contando como cheguei até aqui.</p><video class="video-player" controls preload="metadata" poster="video-trajetoria-capa.jpg"><source src="video-trajetoria.mp4" type="video/mp4"></video></section>
+<section class="video-section video-section-top">
+  <div class="trajetoria-head">
+    <img class="trajetoria-face" src="foto-priscila.jpg" alt="Priscila Palomo, psicóloga, sorrindo em uma poltrona com um livro no colo" width="118" height="118">
+    <div>
+      <h2 class="serif">Minha trajetória</h2>
+      <p class="video-lead">Da criança cientista ao doutorado Cum Laude em Valência: dois minutos contando como cheguei até aqui.</p>
+    </div>
+  </div>
+  <video class="video-player" controls preload="metadata" poster="video-trajetoria-capa.jpg"><source src="video-trajetoria.mp4" type="video/mp4"></video>
+</section>
 
 <!-- HERO -->
 <section class="hero">
@@ -653,8 +751,8 @@ footer{
   <div class="hero-right">
     <div class="hero-photo-frame">
       <div class="photo-bg">
-        <div class="photo-initial">P</div>
-        <div class="photo-center-text">
+        <img class="hero-photo-img" src="foto-priscila.jpg" alt="Priscila Palomo, psicóloga, sentada em uma poltrona com um livro aberto no colo, sorrindo para a câmera">
+        <div class="hero-photo-name">
           <div class="pct-name">Priscila da Silva<br>Herbas Palomo</div>
           <div class="pct-sub">Psicóloga · Pesquisadora</div>
         </div>
@@ -754,6 +852,50 @@ footer{
         <div class="cred-year">2003 – 2009</div>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- UM POUCO DE MIM -->
+<section class="sobre-mim" id="sobre-mim">
+  <div class="sobre-mim-head">
+    <div class="section-eyebrow"><span>Um pouco de mim</span></div>
+    <h2 class="section-h2 serif">Prazer, eu sou a <em>Priscila</em></h2>
+    <p class="section-lead">Essa sou eu, sem foto de banco de imagem. É assim, de fone e olho no olho pela tela, que a gente se encontra no atendimento online — de onde você estiver.</p>
+  </div>
+  <div class="sobre-mim-grid">
+    <figure class="sobre-foto">
+      <img src="foto-priscila.jpg" alt="Priscila Palomo, psicóloga, sentada em uma poltrona com um livro aberto no colo, sorrindo para a câmera" loading="lazy">
+      <figcaption>Priscila Palomo<span>Psicóloga · CRP 06/98007</span></figcaption>
+    </figure>
+    <figure class="sobre-video sobre-video-destaque">
+      <video controls preload="metadata" poster="video-pri-3a-capa.jpg" aria-label="Corte de vídeo da Priscila sorrindo e falando de frente com você"><source src="video-pri-3a.mp4" type="video/mp4"></video>
+      <figcaption>Falando de frente com você</figcaption>
+    </figure>
+    <figure class="sobre-video">
+      <video controls preload="metadata" poster="video-pri-5b-capa.jpg" aria-label="Corte de vídeo da Priscila sorrindo durante a conversa"><source src="video-pri-5b.mp4" type="video/mp4"></video>
+      <figcaption>Sorriso no meio da conversa</figcaption>
+    </figure>
+    <figure class="sobre-video">
+      <video controls preload="metadata" poster="video-pri-5a-capa.jpg" aria-label="Corte de vídeo da Priscila com calma, um passo de cada vez"><source src="video-pri-5a.mp4" type="video/mp4"></video>
+      <figcaption>Com calma, um passo de cada vez</figcaption>
+    </figure>
+    <figure class="sobre-video">
+      <video controls preload="metadata" poster="video-pri-3b-capa.jpg" aria-label="Corte de vídeo da Priscila explicando e gesticulando"><source src="video-pri-3b.mp4" type="video/mp4"></video>
+      <figcaption>Explicando, com as mãos e tudo</figcaption>
+    </figure>
+    <figure class="sobre-video">
+      <video controls preload="metadata" poster="video-pri-4-capa.jpg" aria-label="Vídeo da Priscila acenando para você"><source src="video-pri-4.mp4" type="video/mp4"></video>
+      <figcaption>Um aceno pra você</figcaption>
+    </figure>
+    <figure class="sobre-video">
+      <video controls preload="metadata" poster="video-pri-1-capa.jpg" aria-label="Vídeo da Priscila em escuta atenta"><source src="video-pri-1.mp4" type="video/mp4"></video>
+      <figcaption>Escuta atenta</figcaption>
+    </figure>
+    <figure class="sobre-video">
+      <video controls preload="metadata" poster="video-pri-2-capa.jpg" aria-label="Vídeo da Priscila concentrada na conversa"><source src="video-pri-2.mp4" type="video/mp4"></video>
+      <figcaption>Concentrada na conversa</figcaption>
+    </figure>
   </div>
 </section>
 
