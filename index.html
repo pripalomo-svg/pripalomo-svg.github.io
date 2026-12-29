@@ -728,6 +728,44 @@ footer{
   .foto-wide{grid-column:span 1}
   .foto-tall{grid-row:span 1;min-height:340px}
 }
+
+/* ───── VÍDEO DO MEMORIAL + FRASE (2026-12-29) ───── */
+.memorial-section{padding-top:56px;padding-bottom:64px}
+.memorial-head{max-width:760px;margin:0 auto;text-align:center}
+.memorial-head .section-eyebrow{justify-content:center}
+.memorial-head .section-eyebrow::after{content:'';width:34px;height:3px;border-radius:99px;flex-shrink:0;background:linear-gradient(90deg,var(--gold),var(--terra-light))}
+.memorial-quote{
+  position:relative;max-width:780px;margin:44px auto 0;
+  padding:44px 48px 38px;text-align:center;
+  background:linear-gradient(135deg,var(--terra-pale),var(--gold-pale));
+  border-radius:40px 8px 40px 40px;
+  box-shadow:var(--shadow-card);
+}
+.memorial-quote::before{
+  content:'“';display:block;
+  font-family:'Sora','Inter',system-ui,sans-serif;
+  font-size:64px;font-weight:700;line-height:.6;
+  color:var(--gold);margin-bottom:18px;
+}
+.memorial-quote p{
+  font-family:'Sora','Inter',system-ui,sans-serif;
+  font-size:clamp(24px,3.4vw,34px);font-weight:600;
+  line-height:1.3;letter-spacing:-.02em;color:var(--ink);
+  margin:0;
+}
+.memorial-quote footer{
+  margin-top:20px;font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--terracotta);
+}
+.memorial-quote footer::before{
+  content:'';display:block;width:34px;height:3px;border-radius:99px;
+  margin:0 auto 14px;
+  background:linear-gradient(90deg,var(--terra-light),var(--gold));
+}
+@media(max-width:560px){
+  .memorial-section{padding-top:40px;padding-bottom:48px}
+  .memorial-quote{padding:34px 26px 30px;margin-top:34px}
+}
 </style>
 </head>
 <body>
@@ -754,6 +792,20 @@ footer{
     </div>
   </div>
   <video class="video-player" controls preload="metadata" poster="video-trajetoria-capa.jpg"><source src="video-trajetoria.mp4" type="video/mp4"></video>
+</section>
+
+<!-- VÍDEO DO MEMORIAL -->
+<section class="video-section memorial-section">
+  <div class="memorial-head">
+    <div class="section-eyebrow"><span>Do meu memorial</span></div>
+    <h2 class="serif">Minha história</h2>
+    <p class="video-lead">Um vídeo com as fotos da minha vida, contado a partir do memorial que escrevi.</p>
+  </div>
+  <video class="video-player" controls preload="metadata" poster="video-memorial-capa.jpg"><source src="video-memorial.mp4" type="video/mp4"></video>
+  <blockquote class="memorial-quote">
+    <p>Ser cientista é ser criança para o resto da vida.</p>
+    <footer>Priscila Palomo</footer>
+  </blockquote>
 </section>
 
 <!-- HERO -->
